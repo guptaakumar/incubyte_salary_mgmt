@@ -38,7 +38,7 @@ const EMPTY_FORM: FormValues = {
   department: "",
   country: "",
   salary: "",
-  currency_code: "USD",
+  currency_code: "",
   hire_date: "",
   email: "",
 };
@@ -149,6 +149,7 @@ function EmployeeDialog({ open, employee, onClose, onSave }: EmployeeDialogProps
                 required
                 fullWidth
               >
+                <MenuItem value="" disabled>Choose currency</MenuItem>
                 {["USD", "CAD", "GBP", "INR", "AUD", "EUR"].map((currency) => (
                   <MenuItem value={currency} key={currency}>{currency}</MenuItem>
                 ))}
