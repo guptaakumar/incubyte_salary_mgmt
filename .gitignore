@@ -9,6 +9,11 @@
 /test/tmp/
 /test/version_tmp/
 /tmp/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+/frontend/*.tsbuildinfo
+/log/
 
 # Used by dotenv library to load environment variables.
 # .env
