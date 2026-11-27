@@ -38,8 +38,7 @@ afterEach(() => {
 });
 
 describe("employee directory", () => {
-  it("creates an employee from the UI with a numeric salary", async () => {
-    const user = userEvent.setup();
+  const mockDashboardData = () => {
     vi.mocked(api.getMetadata).mockResolvedValue({
       countries: ["Canada"],
       job_titles: ["Software Engineer"],
@@ -61,6 +60,11 @@ describe("employee directory", () => {
         average_salary: 90_000,
       }],
     });
+  };
+
+  it("creates an employee from the UI with a numeric salary", async () => {
+    const user = userEvent.setup();
+    mockDashboardData();
     vi.mocked(api.createEmployee).mockResolvedValue(employee);
 
     render(<App />);
@@ -89,5 +93,48 @@ describe("employee directory", () => {
       }));
     });
     expect(await screen.findByText("Jordan Demo was added.")).toBeInTheDocument();
+  });
+
+  it("updates an existing employee", async () => {
+    const user = userEvent.setup();
+    mockDashboardData();
+    vi.mocked(api.updateEmployee).mockResolvedValue({
+      ...employee,
+      department: "Platform",
+    });
+
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: "Edit Alex Morgan" }));
+
+    const dialog = screen.getByRole("dialog");
+    const department = within(dialog).getByLabelText(/Department/);
+    await user.clear(department);
+    await user.type(department, "Platform");
+    await user.click(within(dialog).getByRole("button", { name: "Save changes" }));
+
+    await waitFor(() => {
+      expect(api.updateEmployee).toHaveBeenCalledWith(
+        1,
+        expect.objectContaining({ department: "Platform" }),
+      );
+    });
+    expect(await screen.findByText("Alex Morgan’s record was updated.")).toBeInTheDocument();
+  });
+
+  it("deletes an employee after confirmation", async () => {
+    const user = userEvent.setup();
+    mockDashboardData();
+    vi.mocked(api.deleteEmployee).mockResolvedValue();
+
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: "Delete Alex Morgan" }));
+
+    const dialog = screen.getByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "Delete" }));
+
+    await waitFor(() => {
+      expect(api.deleteEmployee).toHaveBeenCalledWith(1);
+    });
+    expect(await screen.findByText("Alex Morgan’s record was removed.")).toBeInTheDocument();
   });
 });

@@ -11,7 +11,7 @@ Bundler.require(*Rails.groups)
 
 module SalaryManagement
   class Application < Rails::Application
-    config.load_defaults 7.2
+    config.load_defaults 8.1
     config.api_only = true
     config.eager_load_paths << Rails.root.join("app", "services")
     config.secret_key_base = ENV.fetch(

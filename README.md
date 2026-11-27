@@ -27,7 +27,7 @@ frontend with the deployed API URL before exposing this application publicly.
 
 ## Run services separately
 
-Use Ruby 3.2+ and PostgreSQL 16 for the API, and Node.js 20+ for the frontend.
+Use Ruby 4.x and PostgreSQL 16 for the API, and Node.js 20+ for the frontend.
 Create a PostgreSQL database, then run the Rails commands from the repository
 root:
 
@@ -68,7 +68,8 @@ npm run build
 
 The Rails tests cover employee validation, filtered/paginated listing, CRUD,
 validation failures, and country/job-title salary aggregates. The frontend
-tests cover query construction and visible server validation errors.
+tests cover query construction, visible server validation errors, and create,
+edit, and delete workflows.
 
 ## Capabilities
 

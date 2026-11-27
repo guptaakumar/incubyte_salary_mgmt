@@ -7,7 +7,7 @@ HR browser
     │ React 18 + TypeScript + MUI (Vite / static Nginx)
     │ JSON, paginated lists
     ▼
-Rails 7.2 API ───── PostgreSQL 16
+Rails 8 API ─────── PostgreSQL 16
     │ CRUD, filters, grouped aggregates
     └── indexed employee table; batched, repeatable 10k seed
 ```
