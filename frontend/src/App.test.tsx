@@ -65,6 +65,9 @@ describe("employee directory", () => {
 
     render(<App />);
     expect(await screen.findByText("Alex Morgan")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(api.getInsights).toHaveBeenCalledWith("Canada", "", expect.any(AbortSignal));
+    });
 
     await user.click(screen.getByRole("button", { name: "Add employee" }));
     const dialog = screen.getByRole("dialog");

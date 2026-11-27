@@ -103,7 +103,7 @@ function App() {
       .then((result) => {
         setMetadata(result);
         setInsightsCountry((current) => current || result.countries[0] || "");
-        setInsightsJobTitle((current) => current || result.job_titles[0] || "");
+        setInsightsJobTitle((current) => current);
       })
       .catch((reason: unknown) => {
         if (!controller.signal.aborted) {
@@ -252,7 +252,10 @@ function App() {
                   labelId="insights-country-label"
                   label="Country"
                   value={insightsCountry}
-                  onChange={(event) => setInsightsCountry(event.target.value)}
+                  onChange={(event) => {
+                    setInsightsCountry(event.target.value);
+                    setInsightsJobTitle("");
+                  }}
                   aria-label="Insights country"
                 >
                   {metadata.countries.map((country) => <MenuItem key={country} value={country}>{country}</MenuItem>)}

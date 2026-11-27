@@ -99,5 +99,24 @@ module Api
       assert_equal 1, result.fetch("job_title_averages").length
       assert_equal "CAD", result.dig("job_title_averages", 0, "currency_code")
     end
+
+    test "applies the job title filter to salary insights" do
+      Employee.create!(
+        employee_number: "EMP00002",
+        full_name: "Jordan Lee",
+        job_title: "Designer",
+        country: "Canada",
+        salary: 70_000,
+        currency_code: "CAD"
+      )
+
+      get api_insights_url, params: { country: "Canada", job_title: "Software Engineer" }
+
+      assert_response :success
+      result = response.parsed_body
+      assert_equal 1, result.fetch("total_employees")
+      assert_equal 90_000.0, result.dig("salary_summary", 0, "average_salary")
+      assert_equal "Software Engineer", result.dig("job_title_averages", 0, "job_title")
+    end
   end
 end

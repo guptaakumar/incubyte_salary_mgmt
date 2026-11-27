@@ -3,6 +3,7 @@ module Api
     def show
       country = params.require(:country)
       employees = Employee.where(country: country)
+      employees = employees.where(job_title: params[:job_title]) if params[:job_title].present?
 
       salary_summary = employees.group(:currency_code).pluck(
         :currency_code,
